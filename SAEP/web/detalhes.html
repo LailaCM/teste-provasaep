@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Produção</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <h2>Gestão de Produção</h2>
+
+    <select id="produto"></select>
+    <select id="tipo">
+        <option value="FABRICACAO">Fabricado</option>
+        <option value="PEDIDO">Pedido</option>
+    </select>
+
+    <input id="quantidade" type="number" placeholder="Quantidade">
+    <input id="data" type="datetime-local">
+
+    <button onclick="registrar()">Registrar</button>
+    <button onclick="voltar()">Voltar</button>
+
+    <script src="js/script2.js"></script>
+</body>
+</html>

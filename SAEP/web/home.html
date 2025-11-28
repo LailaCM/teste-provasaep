@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>Sistema Just in Time</h2>
+        <p id="nomeUsuario"></p>
+        <button onclick="logout()">Sair</button>
+    </header>
+
+    <nav>
+        <a href="cadastro.html">Cadastro de Produtos</a>
+        <a href="detalhes.html">Gestão de Produção</a>
+    </nav>
+
+    <h2>Lista de Produtos</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Quantidade</th>
+                <th>Estoque Mínimo</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+
+        <tbody id="lista-produtos"></tbody>
+    </table>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

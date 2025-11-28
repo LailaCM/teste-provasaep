@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum TipoMovimentacao {
+  FABRICACAO
+  PEDIDO
+}
+
+model Usuario {
+  id    Int     @id @default(autoincrement())
+  nome  String
+  email String  @unique
+  senha String
+  movimentacoes Movimentacao[]
+}
+
+model Produto {
+  id            Int     @id @default(autoincrement())
+  nome          String  @unique
+  descricao     String?
+  custo         Float
+  quantidade    Int     @default(0)
+  minimoEstoque Int     @default(0)
+  movimentacoes Movimentacao[]
+}
+
+model Movimentacao {
+  id         Int             @id @default(autoincrement())
+  produtoId  Int
+  usuarioId  Int
+  tipo       TipoMovimentacao
+  quantidade Int
+  data       DateTime
+  produto    Produto   @relation(fields: [produtoId], references: [id])
+  usuario    Usuario   @relation(fields: [usuarioId], references: [id])
+}
